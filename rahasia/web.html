@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Paddle Payment</title>
+</head>
+<body>
+
+    <h1>Produk Saya</h1>
+
+    <button id="buy-button">
+        Beli Sekarang
+    </button>
+
+    <!-- Memuat Paddle.js -->
+    <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+
+    <script>
+        // Inisialisasi Paddle
+        Paddle.Initialize({
+            token: "live_d356f0218694e9faf83ddaf5233"
+        });
+        document.getElementById("buy-button").addEventListener("click", function () {
+
+        Paddle.Checkout.open({
+            items: [
+                {
+                    priceId: "pri_01m95taq9zts4gvn4c30z384t4",
+                    quantity: 1
+                }
+            ]
+        });
+
+    });
+    </script>
+
+</body>
+</html>
