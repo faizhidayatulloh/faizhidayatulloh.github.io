@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Test Checkout</title>
+  <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+</head>
+<body>
+  <button onclick="openCheckout()">Buy now</button>
+
+  <script>
+    Paddle.Environment.set("sandbox");
+    Paddle.Initialize({
+      token: "test_71d9eaff5da4fa396b8e675a017" // ganti dengan client-side token sandbox kamu
+    });
+
+    function openCheckout() {
+      Paddle.Checkout.open({
+        items: [
+          { priceId: "pri_01m9jymb21k0xr8534mw4k7ys3", quantity: 1 } // ganti dengan price ID produk test kamu
+        ]
+      });
+    }
+  </script>
+</body>
+</html>
